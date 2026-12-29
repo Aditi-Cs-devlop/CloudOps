@@ -1,0 +1,34 @@
+---
+- name: Deploy CloudOps Application
+  hosts: local
+  gather_facts: false
+
+  vars:
+    docker_image: aditicsdevlop/cloudops-app:v1
+    container_name: cloudops-container
+    app_port: 5000
+
+  tasks:
+    - name: Deploy CloudOps Docker container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ docker_image }}"
+        state: started
+        pull: false
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ app_port }}:5000"
+
+    - name: Wait for CloudOps application to become healthy
+      ansible.builtin.uri:
+        url: "http://localhost:{{ app_port }}/health"
+        method: GET
+        status_code: 200
+      register: health_check
+      retries: 5
+      delay: 3
+      until: health_check.status == 200
+
+    - name: Display application health
+      ansible.builtin.debug:
+        msg: "CloudOps application is healthy!"

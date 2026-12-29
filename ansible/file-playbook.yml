@@ -1,0 +1,11 @@
+---
+- name: CloudOps File Automation
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Create application configuration file
+      ansible.builtin.file:
+        path: /tmp/cloudops-automated/app.conf
+        state: touch
+        mode: '0644'

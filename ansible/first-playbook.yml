@@ -1,0 +1,13 @@
+---
+- name: CloudOps First Ansible Playbook
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Display welcome message
+      ansible.builtin.debug:
+        msg: "Hello! CloudOps Ansible is working."
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "Operating System: Ubuntu"

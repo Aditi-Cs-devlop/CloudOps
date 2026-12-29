@@ -1,0 +1,11 @@
+---
+- name: CloudOps Directory Automation
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Create CloudOps automated directory
+      ansible.builtin.file:
+        path: /tmp/cloudops-automated
+        state: directory
+        mode: '0755'
