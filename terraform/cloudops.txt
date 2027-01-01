@@ -1,0 +1,5 @@
+Welcome to CloudOps!
+
+Infrastructure as Code using Terraform.
+Project: End-to-End DevOps Automation
+Status: Learning Terraform
