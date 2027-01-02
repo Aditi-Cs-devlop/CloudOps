@@ -33,5 +33,26 @@ pipeline {
                 '''
             }
         }
+
+        stage('Python Validation') {
+            steps {
+                sh '''
+                    echo "Checking Python version..."
+                    python3 --version
+
+                    echo "Creating Python virtual environment..."
+                    python3 -m venv .venv
+
+                    echo "Installing project dependencies..."
+                    .venv/bin/python -m pip install -r requirements.txt
+
+                    echo "Checking Python application syntax..."
+                    .venv/bin/python -m py_compile app/app.py
+
+                    echo "Python validation completed successfully!"
+                '''
+            }
+        }
     }
 }
+
