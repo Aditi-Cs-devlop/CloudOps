@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -50,6 +51,15 @@ pipeline {
                     .venv/bin/python -m py_compile app/app.py
 
                     echo "Python validation completed successfully!"
+                '''
+            }
+        }
+
+        stage('Flask Tests') {
+            steps {
+                sh '''
+                    echo "Running Flask application tests..."
+                    .venv/bin/python -m unittest discover -s tests -v
                 '''
             }
         }
